@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Phoebe ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; overflow-x: hidden; }
+
+  body {
+    background: radial-gradient(ellipse at 50% -20%, #3b2160 0%, #1c1033 45%, #0a0616 100%);
+    font-family: 'Poppins', sans-serif;
+    color: #f0e8ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    position: relative;
+  }
+
+  /* ---- Starfield canvas ---- */
+  #stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
+  }
+
+  /* ---- Moon ---- */
+  .moon {
+    position: fixed;
+    top: 6vh;
+    right: 8vw;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff8e7, #f4e2b8 45%, #d9c088 80%);
+    box-shadow:
+      0 0 40px 10px rgba(255, 240, 190, 0.35),
+      0 0 110px 40px rgba(200, 170, 255, 0.18);
+    z-index: 1;
+    animation: moonGlow 6s ease-in-out infinite alternate;
+  }
+  .moon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 68% 30%, rgba(180,160,120,0.35) 0 8%, transparent 9%),
+      radial-gradient(circle at 30% 62%, rgba(180,160,120,0.28) 0 10%, transparent 11%),
+      radial-gradient(circle at 55% 72%, rgba(180,160,120,0.22) 0 6%, transparent 7%);
+  }
+  @keyframes moonGlow {
+    from { box-shadow: 0 0 40px 10px rgba(255,240,190,0.30), 0 0 110px 40px rgba(200,170,255,0.14); }
+    to   { box-shadow: 0 0 55px 16px rgba(255,240,190,0.45), 0 0 140px 55px rgba(200,170,255,0.24); }
+  }
+
+  /* ---- Card ---- */
+  .card {
+    position: relative;
+    z-index: 5;
+    max-width: 780px;
+    width: 100%;
+    padding: 3rem 2.5rem 2.5rem;
+    text-align: center;
+    background: rgba(38, 24, 66, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(200, 170, 255, 0.25);
+    border-radius: 28px;
+    box-shadow:
+      0 30px 60px rgba(0,0,0,0.55),
+      inset 0 1px 0 rgba(255,255,255,0.12);
+    animation: cardIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #c9aaff;
+    opacity: 0.85;
+    margin-bottom: 0.8rem;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    background: linear-gradient(100deg, #fff3c9 10%, #ffd6f0 40%, #c9aaff 75%, #8fd3ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: shimmer 7s linear infinite;
+    min-height: 1.2em;
+  }
+  @keyframes shimmer {
+    to { background-position: 200% center; }
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1em;
+    background: #c9aaff;
+    margin-left: 4px;
+    vertical-align: -0.12em;
+    animation: blink 0.9s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    color: #ffe9b8;
+    text-shadow: 0 0 22px rgba(255, 220, 150, 0.45);
+    margin: 0.2rem 0 1.6rem;
+  }
+
+  .divider {
+    width: 90px;
+    height: 1px;
+    margin: 0 auto 1.6rem;
+    background: linear-gradient(90deg, transparent, #c9aaff, transparent);
+  }
+
+  .message {
+    font-weight: 300;
+    font-size: 1.06rem;
+    line-height: 1.85;
+    color: #e4dcf5;
+    max-width: 580px;
+    margin: 0 auto 2rem;
+  }
+  .message strong { font-weight: 600; color: #ffd9a0; }
+  .message em { color: #d4c2ff; font-style: italic; }
+
+  /* ---- Wish button ---- */
+  .wish-btn {
+    position: relative;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #2a1846;
+    background: linear-gradient(120deg, #ffe9b8, #ffd6f0 55%, #c9aaff);
+    border: none;
+    border-radius: 60px;
+    padding: 0.95rem 2.4rem;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(201, 170, 255, 0.4);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .wish-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 40px rgba(201, 170, 255, 0.6);
+  }
+  .wish-btn:active { transform: translateY(1px) scale(0.99); }
+
+  .wish-result {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.8s ease, opacity 0.8s ease, margin 0.8s ease;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    color: #ffe9b8;
+    text-shadow: 0 0 18px rgba(255, 220, 150, 0.35);
+  }
+  .wish-result.show {
+    max-height: 300px;
+    opacity: 1;
+    margin-top: 1.8rem;
+  }
+
+  .footer {
+    margin-top: 2.6rem;
+    font-size: 0.82rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #8b7aad;
+  }
+
+  @media (max-width: 520px) {
+    .card { padding: 2.2rem 1.4rem 2rem; }
+    .moon { width: 75px; height: 75px; top: 4vh; right: 6vw; }
+    .message { font-size: 0.98rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div class="moon"></div>
+
+<div class="card">
+  <div class="eyebrow">A little light for your day</div>
+
+  <h1 id="typewriter"></h1>
+
+  <div class="name">— Phoebe —</div>
+  <div class="divider"></div>
+
+  <p class="message">
+    Like the moon you're named for, you have a quiet way of lighting up the dark.
+    Today the universe pauses, just for a moment, to celebrate <strong>you</strong> — 
+    your warmth, your laugh, and the way you make ordinary days feel a little magical.<br><br>
+    May this year bring you <em>bold adventures, gentle peace, and every beautiful thing
+    you've been quietly hoping for.</em>
+  </p>
+
+  <button class="wish-btn" id="wishBtn">✨ Make a wish</button>
+
+  <div class="wish-result" id="wishResult">
+    It's already on its way, Phoebe. 🌙<br>
+    Happy Birthday — shine on.
+  </div>
+
+  <div class="footer">With love · from someone who's glad you exist</div>
+</div>
+
+<script>
+/* ================= STARFIELD ================= */
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [], shootingStars = [], W, H;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  stars = [];
+  const count = Math.floor((W * H) / 6000);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.4 + 0.3,
+      baseA: Math.random() * 0.6 + 0.25,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.9 + 0.3,
+      hue: Math.random() > 0.85 ? 45 : (Math.random() > 0.6 ? 270 : 0) // gold / violet / white
+    });
+  }
+}
+
+function spawnShootingStar() {
+  const fromLeft = Math.random() > 0.5;
+  shootingStars.push({
+    x: fromLeft ? Math.random() * W * 0.4 : W * 0.6 + Math.random() * W * 0.4,
+    y: Math.random() * H * 0.4,
+    vx: fromLeft ? 7 + Math.random() * 4 : -(7 + Math.random() * 4),
+    vy: 3 + Math.random() * 2.5,
+    life: 1
+  });
+}
+
+let t = 0;
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  t += 0.016;
+
+  // twinkling stars
+  for (const s of stars) {
+    const a = s.baseA + Math.sin(t * s.speed + s.phase) * 0.35;
+    const alpha = Math.max(0.05, Math.min(1, a));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    if (s.hue === 45)      ctx.fillStyle = `rgba(255, 230, 160, ${alpha})`;
+    else if (s.hue === 270) ctx.fillStyle = `rgba(201, 170, 255, ${alpha})`;
+    else                    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+    ctx.fill();
+  }
+
+  // shooting stars
+  for (let i = shootingStars.length - 1; i >= 0; i--) {
+    const ss = shootingStars[i];
+    const grad = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.vx * 8, ss.y - ss.vy * 8);
+    grad.addColorStop(0, `rgba(255,255,255,${ss.life})`);
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(ss.x, ss.y);
+    ctx.lineTo(ss.x - ss.vx * 8, ss.y - ss.vy * 8);
+    ctx.stroke();
+
+    ss.x += ss.vx;
+    ss.y += ss.vy;
+    ss.life -= 0.012;
+
+    if (ss.life <= 0 || ss.x < -200 || ss.x > W + 200 || ss.y > H + 100) {
+      shootingStars.splice(i, 1);
+    }
+  }
+
+  requestAnimationFrame(draw);
+}
+
+resize();
+draw();
+window.addEventListener('resize', resize);
+
+// occasional shooting stars
+setInterval(() => {
+  if (Math.random() > 0.35) spawnShootingStar();
+}, 2600);
+setTimeout(spawnShootingStar, 1200);
+
+/* ================= TYPEWRITER ================= */
+const phrase = "Happy Birthday";
+const el = document.getElementById('typewriter');
+let idx = 0;
+
+function type() {
+  if (idx < phrase.length) {
+    el.innerHTML = phrase.slice(0, idx + 1) + '<span class="cursor"></span>';
+    idx++;
+    setTimeout(type, 110 + Math.random() * 70);
+  } else {
+    el.innerHTML = phrase + '<span class="cursor"></span>';
+    // let the cursor blink for a bit then fade it
+    setTimeout(() => {
+      const c = el.querySelector('.cursor');
+      if (c) c.style.display = 'none';
+    }, 2600);
+  }
+}
+setTimeout(type, 700);
+
+/* ================= WISH BUTTON + PARTICLE BURST ================= */
+const btn = document.getElementById('wishBtn');
+const result = document.getElementById('wishResult');
+
+// burst particles on the same canvas
+const bursts = [];
+function burst(x, y) {
+  const colors = ['#ffe9b8', '#ffd6f0', '#c9aaff', '#8fd3ff', '#ffffff'];
+  for (let i = 0; i < 60; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const spd = Math.random() * 6 + 1.5;
+    bursts.push({
+      x, y,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd - 1,
+      r: Math.random() * 2.4 + 1,
+      life: 1,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+// extend the draw loop to render bursts
+(function burstLoop() {
+  for (let i = bursts.length - 1; i >= 0; i--) {
+    const p = bursts[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.05;
+    p.vx *= 0.99;
+    p.life -= 0.014;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    if (p.life <= 0) bursts.splice(i, 1);
+  }
+  requestAnimationFrame(burstLoop);
+})();
+
+btn.addEventListener('click', (e) => {
+  const rect = btn.getBoundingClientRect();
+  burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+  result.classList.add('show');
+
+  // a few extra shooting stars for drama
+  for (let i = 0; i < 4; i++) setTimeout(spawnShootingStar, i * 260);
+
+  btn.textContent = '🌙 Wish sent';
+  btn.style.pointerEvents = 'none';
+  btn.style.opacity = '0.75';
+});
+</script>
+</body>
+</html>
